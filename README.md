@@ -1,7 +1,7 @@
 Kubernetes + GitHub Lab
 
+Name: [Your Name]
 Roll Number: BSIT62S26S08
-
 GitHub Username: l8748921-byte
 
 Project Description
@@ -24,13 +24,22 @@ kind load docker-image myweb:1.0 --name lab08
 kubectl apply -f k8s/
 kubectl get nodes
 kubectl get pods
-kubectl port-forward service/web08 8080:80
+kubectl port-forward service/web08 8083:80
+
+Scaling and Self-Healing
+
+kubectl scale deployment web08 --replicas=4
+kubectl get pods
+kubectl delete pod <pod-name>
+kubectl get pods
+
+Kubernetes automatically creates a replacement Pod when a Pod is deleted.
 
 How This Would Run in the Cloud
 
-1. Push code to GitHub repository.
+1. Push code to the GitHub repository.
 2. GitHub Actions automatically builds the Docker image.
-3. A container registry stores the image.
+3. A container registry stores the Docker image.
 4. A cloud Kubernetes cluster (Amazon EKS, Azure AKS, or Google GKE) pulls the image.
 5. Kubernetes runs three copies of the application.
 6. Users access the website.
@@ -42,5 +51,8 @@ Lab Work Completed
 - Scaled the deployment from 3 to 4 replicas.
 - Tested Kubernetes self-healing by deleting a Pod.
 - Created a GitHub Actions workflow.
+- Successfully built the Docker image using GitHub Actions.
 
-Cloud Requirements: A cloud account and container registry are needed for a real cloud deployment.
+Cloud Requirements
+
+A cloud account and container registry are needed for a real cloud deployment. In this lab, GitHub Actions and local Kubernetes were used to demonstrate the workflow.
