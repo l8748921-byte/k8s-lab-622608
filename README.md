@@ -1,6 +1,6 @@
 Kubernetes + GitHub Lab
 
-Name: [Your Name]
+Name: Laiba Ishtiaq
 Roll Number: BSIT62S26S08
 GitHub Username: l8748921-byte
 
