@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web08
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web08
+  template:
+    metadata:
+      labels:
+        app: web08
+    spec:
+      containers:
+      - name: web
+        image: myweb:1.0
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
